@@ -1,13 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="./style.css">
     <script src="./src/app.js" defer></script>
-    <title>Document</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <title>REST Countries API with color theme switcher</title>
+
 </head>
-<body>
-    
+
+<body
+    class="bg-veryLightGray text-veryDarkBlueText dark:bg-veryDarkBlueBg dark:text-white text-[14px] font-sans transition-colors duration-200 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-darkBlue shadow-sm py-6 px-4 sm:px-12">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+            <a href="index.html" class="text-base sm:text-2xl font-extrabold tracking-tight">
+                Where in the world?
+            </a>
+            
+            <button id="theme-toggle"
+                class="flex items-center gap-2 font-semibold text-xs sm:text-base focus:outline-none">
+                <span id="theme-icon"></span>
+                <span id="theme-text">Light Mode</span>
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-12 py-8 sm:py-12">
+
+
+
 </body>
+
 </html>
