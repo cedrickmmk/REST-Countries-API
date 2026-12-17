@@ -40,15 +40,37 @@ themeToggle.addEventListener('click', () => {
 
 async function fetchCountryPresentation(countryName) {
     try {
-        const res = await fetch(`${WIKI_API}/${encodeURIComponent(countryName)}`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return { extract: data.extract, wikiUrl: data.content_urls?.desktop?.page };
+        const endpoint = 'https://wikipedia.org' + '/w/api.php';
+        const params = new URLSearchParams({
+            action: 'query',
+            format: 'json',
+            origin: '*',
+            prop: 'extracts',
+            exintro: '1',
+            explaintext: '1',
+            redirects: '1',
+            titles: countryName
+        });
 
+        const res = await fetch(`${endpoint}?${params.toString()}`);
+        if (!res.ok) return null;
+
+        const data = await res.json();
+        const pages = data.query?.pages;
+        if (!pages) return null;
+
+        const page = Object.values(pages)[0];
+        if (!page || page.missing || !page.extract) return null;
+
+        return {
+            extract: page.extract,
+            wikiUrl: `https://wikipedia.org` + `/wiki/${encodeURIComponent(page.title)}`
+        };
     } catch {
         return null;
     }
 }
+
 
 async function fetchCountryVideo(code) {
     try {
@@ -159,7 +181,16 @@ function renderCountryDetail(country, borderCountries, presentation, videoEntry)
         `).join('')
         : '<span class="text-sm font-light text-darkGray">None</span>';
 
-    const presentationText = presentation?.extract || `${country.name.common} is located in ${country.region}.`;
+    const fallbackStory = `${country.name.common} is a nation in ${country.subregion || country.region}, centered around its capital city of 
+                           ${capital}. Home to approximately ${country.population.toLocaleString()} people, its cultural identity is shaped by languages such as 
+                           ${languages} and everyday commerce conducted in ${currencies}. ${borderCountries.length > 0
+
+            ? `Sharing land borders with ${borderCountries.map(b => b.name.common).join(', ')}, it connects closely with neighboring traditions and regional trade.`
+            : `Surrounded by water rather than land borders, its geography has fostered a distinct maritime heritage and regional identity.`
+        }`;
+
+    const presentationText = presentation?.extract || fallbackStory;
+
     const youtubeSearchUrl = `${YT_SEARCH}?search_query=${encodeURIComponent(country.name.common + ' 4K travel highlights')}`;
 
     const videoSectionHTML = videoEntry?.youtubeId
@@ -251,7 +282,7 @@ function renderCountryDetail(country, borderCountries, presentation, videoEntry)
     }
 
     const speakBtn = document.getElementById('speak-btn');
-    
+
     speakBtn.addEventListener('click', () => {
         if (window.speechSynthesis.speaking) {
             window.speechSynthesis.cancel();
