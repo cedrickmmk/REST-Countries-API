@@ -4,23 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <link rel="stylesheet" href="./style.css">
     <script src="./src/detail.js" defer></script>
-
+      
+    <!-- --------------Google Font: nunito Sans------------ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    
+    <!-- -----------Leaflet Interactive Map CSS & JS ------ -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha512-somehash" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha512-somehash" crossorigin=""></script>
 
 
     <title>REST Countries API with color theme switcher</title>
 
 </head>
 
-<body class="bg-veryLightGray text-veryDarkBlueText dark:bg-veryDarkBlueBg dark:text-white text-[16px] font-sans transition-colors duration-200 min-h-screen">
+<body
+    class="bg-veryLightGray text-veryDarkBlueText dark:bg-veryDarkBlueBg dark:text-white text-[16px] font-sans transition-colors duration-200 min-h-screen">
 
-    <!-- Header -->
+    <!-------------- Header -------------------->
     <header class="bg-white dark:bg-darkBlue shadow-sm py-6 px-4 sm:px-12">
 
         <div class="max-w-7xl mx-auto flex justify-between items-center">
@@ -29,8 +34,7 @@
                 Where in the world?
             </a>
 
-            <button id="theme-toggle"
-
+             <button id="theme-toggle"
                 class="flex items-center gap-2 font-semibold text-xs sm:text-base focus:outline-none">
                 <span id="theme-icon">🌙</span>
                 <span id="theme-text">Dark Mode</span>
@@ -41,20 +45,19 @@
 
     </header>
 
-    <!-- Main Content -->
+    <!-- --------Main Content------------------->
     <main class="max-w-7xl mx-auto px-4 sm:px-12 py-10 sm:py-16">
 
-        <!-- Back Button -->
+        <!------- Back Button ------------------>
         <a href="index.html"
-        
             class="inline-flex items-center gap-3 px-8 py-2.5 mb-14 rounded-md shadow-md bg-white dark:bg-darkBlue text-sm font-light hover:opacity-80 transition">
             <span>←</span> Back
         </a>
 
-        <!-- Loading / Error State -->
+        <!--------Loading / Error State ----------->
         <p id="detail-status" class="text-center text-base font-semibold my-12">Loading country details...</p>
 
-        <!-- Country Detail Container -->
+        <!-------- Country Detail Container -------->
         <div id="country-detail" class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center hidden">
             <!-- Details injected by src/detail.js -->
         </div>
