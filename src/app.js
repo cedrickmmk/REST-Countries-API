@@ -1,3 +1,6 @@
+// ============================================================================
+// DOM ELEMENT REFERENCES
+// ============================================================================
 const countriesGrid = document.getElementById('countries-grid');
 const searchInput = document.getElementById('search-input');
 const regionFilter = document.getElementById('region-filter');
@@ -6,11 +9,15 @@ const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 const themeText = document.getElementById('theme-text');
 
+// ============================================================================
+// STATE & API CONFIGURATION
+// ============================================================================
 let allCountries = [];
-
 const API_BASE = 'https://restcountries.com';
 
-// --- Theme Switcher (Defaults to Light Mode) ---
+// ============================================================================
+// THEME SWITCHER (LIGHT / DARK MODE WITH LOCALSTORAGE PERSISTENCE)
+// ============================================================================
 function initTheme() {
 
     const savedTheme = localStorage.getItem('theme') || 'light';
@@ -27,6 +34,7 @@ function initTheme() {
     }
 }
 
+// Toggle theme on button click and save preference to localStorage
 themeToggle.addEventListener('click', () => {
 
     const isDark = document.documentElement.classList.toggle('dark');
@@ -37,22 +45,30 @@ themeToggle.addEventListener('click', () => {
 });
 
 
-// --- Fetch Countries (Live API with local data.json fallback) ---
+
+// ============================================================================
+// DATA FETCHING (LIVE REST API WITH LOCAL DATA.JSON FALLBACK)
+// ============================================================================
+
 async function fetchCountries() {
     try {
+        // 1. Attempt to fetch live data from REST Countries API (filtering fields for speed)
         const response = await fetch(`${API_BASE}/all?fields=name,population,region,capital,flags,cca3`);
 
         if (!response.ok) throw new Error('API unavailable');
         allCountries = await response.json();
 
     } catch (apiError) {
+        // 2. Fallback to local data.json if live API is down or blocked by CORS
         console.warn('Live API blocked/unavailable, loading local data.json...', apiError);
+
         try {
             const localRes = await fetch('./data.json');
             if (!localRes.ok) throw new Error('Local data.json not found');
             const localData = await localRes.json();
 
-            // Normalize Frontend Mentor's data.json schema to match v3.1 structure
+
+            // Normalize v2/local schema to match v3.1 API structure so renderCountries() works seamlessly
             allCountries = localData.map(c => ({
                 name: { common: c.name },
                 population: c.population,
@@ -67,15 +83,20 @@ async function fetchCountries() {
         }
     }
 
+    // Sort countries alphabetically by common name
     allCountries.sort((a, b) => a.name.common.localeCompare(b.name.common));
     statusMessage.classList.add('hidden');
     renderCountries(allCountries);
 }
 
 
-// --- Render Country Cards ---
+// ============================================================================
+// DOM RENDERING (BUILD COUNTRY CARDS)
+// ============================================================================
+
 function renderCountries(countries) {
     countriesGrid.innerHTML = '';
+
 
     if (countries.length === 0) {
 
@@ -86,6 +107,7 @@ function renderCountries(countries) {
 
     statusMessage.classList.add('hidden');
 
+    // Create an anchor card for each country linking to detail.html?code=CCA3
     countries.forEach(country => {
         const card = document.createElement('a');
         card.href = `detail.html?code=${country.cca3}`;
@@ -116,7 +138,10 @@ function renderCountries(countries) {
     });
 }
 
-// --- Filter & Search ---
+// ============================================================================
+// SEARCH & REGION FILTERING
+// ============================================================================
+
 function filterCountries() {
 
     const searchTerm = searchInput.value.toLowerCase().trim();
@@ -135,6 +160,8 @@ function filterCountries() {
 searchInput.addEventListener('input', filterCountries);
 regionFilter.addEventListener('change', filterCountries);
 
-// Initialize
+// ============================================================================
+// INITIALIZE APPLICATION
+// ============================================================================
 initTheme();
 fetchCountries();

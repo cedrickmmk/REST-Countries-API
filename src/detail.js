@@ -1,10 +1,15 @@
-
+// ============================================================================
+// DOM ELEMENT REFERENCES
+// ============================================================================
 const detailContainer = document.getElementById('country-detail');
 const detailStatus = document.getElementById('detail-status');
 const themeToggle = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
 const themeText = document.getElementById('theme-text');
 
+// ============================================================================
+// EXTERNAL API & TILE ENDPOINTS (ALL FREE, NO API KEYS REQUIRED)
+// ============================================================================
 const API_BASE = 'https://restcountries.com' + '/v3.1';
 const WIKI_API = 'https://wikipedia.org' + '/api/rest_v1/page/summary';
 const YT_EMBED = 'https://youtube.com' + '/embed';
@@ -12,7 +17,10 @@ const YT_SEARCH = 'https://youtube.com' + '/results';
 const OSM_TILES = 'https://{s}.tile.openstreetmap.org' + '/{z}/{x}/{y}.png';
 
 
-// --- Theme Switcher ---
+// ============================================================================
+// THEME SWITCHER (SYNCHRONIZED WITH INDEX.HTML VIA LOCALSTORAGE)
+// ============================================================================
+
 function initTheme() {
     const savedTheme = localStorage.getItem('theme') || 'light';
 
@@ -37,6 +45,10 @@ themeToggle.addEventListener('click', () => {
     themeIcon.textContent = isDark ? '☀️' : '🌙';
     themeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
 });
+
+// ============================================================================
+// HELPER 1: FETCH CULTURAL & HISTORICAL STORY FROM WIKIPEDIA ACTION API
+// ============================================================================
 
 async function fetchCountryPresentation(countryName) {
     try {
@@ -71,7 +83,9 @@ async function fetchCountryPresentation(countryName) {
     }
 }
 
-
+// ============================================================================
+// HELPER 2: FETCH CURATED VIDEO ID FROM LOCAL VIDEOS.JSON
+// ============================================================================
 async function fetchCountryVideo(code) {
     try {
         const res = await fetch('./videos.json');
@@ -82,7 +96,9 @@ async function fetchCountryVideo(code) {
     }
 }
 
-// --- Fetch Specific Country (Live API with data.json fallback) ---
+// ============================================================================
+// MAIN LOADER: FETCH COUNTRY DETAILS, BORDERS, STORY & VIDEO
+// ============================================================================
 async function fetchCountryDetail() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
@@ -160,11 +176,15 @@ async function fetchCountryDetail() {
     }
 }
 
-// --- Render Detail View ---
+// ============================================================================
+// DOM RENDERING: STATS, STORY PRESENTATION, AUDIO, VIDEO & LEAFLET MAP
+// ============================================================================
+
 function renderCountryDetail(country, borderCountries, presentation, videoEntry) {
     detailStatus.classList.add('hidden');
     detailContainer.classList.remove('hidden');
 
+    // Extract formatted strings for country metadata
     const nativeNameObj = country.name.nativeName ? Object.values(country.name.nativeName)[0] : null;
     const nativeName = nativeNameObj ? nativeNameObj.common : country.name.common;
     const currencies = country.currencies ? Object.values(country.currencies).map(c => c.name).join(', ') : 'N/A';
@@ -172,6 +192,7 @@ function renderCountryDetail(country, borderCountries, presentation, videoEntry)
     const capital = country.capital ? country.capital.join(', ') : 'N/A';
     const tld = country.tld ? country.tld.join(', ') : 'N/A';
 
+    // Generate clickable pill buttons for bordering countries
     const bordersHTML = borderCountries.length > 0
         ? borderCountries.map(b => `
         <a href="detail.html?code=${b.cca3}" class="px-6 py-1.5 text-sm font-light rounded shadow-sm bg-white dark:bg-darkBlue hover:opacity-80 transition">
@@ -181,6 +202,7 @@ function renderCountryDetail(country, borderCountries, presentation, videoEntry)
         `).join('')
         : '<span class="text-sm font-light text-darkGray">None</span>';
 
+    // Rich narrative fallback if offline or Wikipedia article is unavailable
     const fallbackStory = `${country.name.common} is a nation in ${country.subregion || country.region}, centered around its capital city of 
                            ${capital}. Home to approximately ${country.population.toLocaleString()} people, its cultural identity is shaped by languages such as 
                            ${languages} and everyday commerce conducted in ${currencies}. ${borderCountries.length > 0
@@ -191,6 +213,7 @@ function renderCountryDetail(country, borderCountries, presentation, videoEntry)
 
     const presentationText = presentation?.extract || fallbackStory;
 
+    // Build YouTube iframe if country exists in videos.json, otherwise show search button
     const youtubeSearchUrl = `${YT_SEARCH}?search_query=${encodeURIComponent(country.name.common + ' 4K travel highlights')}`;
 
     const videoSectionHTML = videoEntry?.youtubeId
@@ -203,7 +226,6 @@ function renderCountryDetail(country, borderCountries, presentation, videoEntry)
         : `<a href="${youtubeSearchUrl}" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-md bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition">▶ Watch Video Presentation</a>`;
 
     detailContainer.innerHTML = `
-
         <div>
             <img src="${country.flags.svg}" alt="Flag of ${country.name.common}" class="w-full max-h-[400px] object-cover shadow-md" />
         </div>

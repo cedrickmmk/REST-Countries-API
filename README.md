@@ -1,100 +1,65 @@
-# Frontend Mentor - REST Countries API with color theme switcher
+# 🌍 Where in the World? — Global Country Explorer & Interactive Presentation App
 
-![Design preview for the REST Countries API with color theme switcher coding challenge](./design/desktop-preview.jpg)
+An interactive, responsive web application built with **HTML5, Tailwind CSS v4, and Vanilla JavaScript (ES6+)** that allows users to explore demographic, geographic, cultural, and visual presentations for 250 countries and territories.
 
-## Welcome! 👋
+Built as an expanded solution to the [Frontend Mentor REST Countries API with color theme switcher challenge](https://frontendmentor.io).
 
-Thanks for checking out this front-end coding challenge.
+---
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## [Live Demo](https://cedrickmmk.github.io/REST-Countries-API/)
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+---
 
-## The challenge
+## ✨ Key Features
 
-Your challenge is to integrate with the [REST Countries API](https://restcountries.com) to pull country data and display it like in the designs.
+- **Real-Time Search & Region Filtering:** Filter 250 countries simultaneously by name and continent (`Africa`, `Americas`, `Asia`, `Europe`, `Oceania`) directly in memory with zero extra network calls.
+- **Resilient API Architecture (`data.json` Fallback):** Automatically queries the live REST Countries API first and gracefully falls back to a normalized local `data.json` dataset if the external API experiences downtime or CORS blocks.
+- **Persistent Light & Dark Theme Switcher:** Toggles between light and dark color schemes across `index.html` and `detail.html` using Tailwind CSS class-based dark mode and `localStorage`.
+- **Dynamic Detail Views & Border Navigation:** Uses `URLSearchParams` (`detail.html?code=USA`) to load comprehensive country statistics and clickable border country links.
+- **Live Cultural & Historical Presentations (Wikipedia API):** Fetches multi-paragraph country overviews from the MediaWiki Action API with automatic redirect resolution and dynamic fallback storytelling.
+- **Built-In Voice Narrator (Web Speech API):** Converts each country's written presentation into spoken audio using native browser `speechSynthesis`.
+- **Video Presentations (`videos.json` + YouTube Fallback):** Embeds curated 4K travel videos for featured countries and generates targeted YouTube presentation links for all remaining nations.
+- **Interactive Maps (Leaflet.js + OpenStreetMap):** Renders zoomable geographic maps pinned to each country's exact latitude and longitude coordinates.
 
-You can use any JavaScript framework/library on the front-end such as [React](https://reactjs.org) or [Vue](https://vuejs.org). You also have complete control over which packages you use to do things like make HTTP requests or style your project.
+---
 
-Your users should be able to:
+## 🛠️ Tech Stack & APIs
 
-- See all countries from the API on the homepage
-- Search for a country using an `input` field
-- Filter countries by region
-- Click on a country to see more detailed information on a separate page
-- Click through to the border countries on the detail page
-- Toggle the color scheme between light and dark mode *(optional)*
+- **Frontend:** Semantic HTML5, Tailwind CSS v4 (`@tailwindcss/cli`), Vanilla JavaScript (`async/await`, `Promise.all`, `URLSearchParams`)
+- **Typography:** [Google Fonts — Nunito Sans](https://google.com) (`300`, `600`, `800`)
+- **Data & Media Services:** REST Countries API, local `data.json`, MediaWiki Action API, Leaflet.js, OpenStreetMap, and Web Speech API
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+---
 
-**⚠️ NOTE ⚠️: Sometimes the REST Countries API can go down. We've added a `data.json` file with all the country data if you prefer to use that instead. However, please be aware that the data in the JSON file might not be up-to-date.**
+## 📝 Development Reflection
 
-## Where to find everything
+Building this REST Countries application was a rewarding exercise in combining responsive UI design with resilient front-end data engineering. I began by structuring semantic HTML layouts for both the main directory (`index.html`) and dynamic country view (`detail.html`), configuring Tailwind CSS v4 locally with custom HSL color tokens and class-based dark mode to match the design specifications across mobile, tablet, and desktop breakpoints.
 
-Your task is to build out the project to the designs inside the `/design` folder. 
+One of the biggest technical challenges occurred when the live REST Countries API intermittently returned Cross-Origin Resource Sharing (CORS) errors, leaving the country grid empty. To solve this, I implemented a `try...catch` fallback layer that automatically loads a local `data.json` file and normalizes its v2 property names (`alpha3Code`, `capital`) to match the v3.1 schema expected by my rendering functions. Similarly, when integrating third-party CDN scripts for Leaflet.js maps and fetching country summaries from Wikipedia, I resolved Subresource Integrity hash mismatches and used `Promise.all()` to fetch Wikipedia cultural introductions alongside curated YouTube video IDs concurrently without slowing down page loads.
 
-In this challenge, you will find mobile and desktop designs in light and dark mode color schemes for both pages.
+Through this project, I strengthened my understanding of client-side state persistence with `localStorage`, URL query parameter routing via `URLSearchParams`, and defensive error handling. For future improvements, I would like to refactor the shared theme and API logic into modular ES files, add skeleton loading placeholders while data initializes, and introduce a side-by-side country comparison tool alongside a bookmarking feature for saving favorite destinations.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+---
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## 📁 Project Structure
 
-There are no assets for this challenge, as the country flags will be pulled from the [REST Countries API](https://restcountries.com) and you can use an icon font library for the icons.
+```text
+├── index.html # Main directory page with search, region filter & country grid
+├── detail.html # Dynamic country detail, presentation, video & map page
+├── style.css # Compiled Tailwind CSS v4 stylesheet
+├── data.json # Local fallback dataset for 250 countries & territories
+├── videos.json # Curated mapping of ISO alpha-3 codes to YouTube video IDs
+├── package.json # Tailwind CSS v4 CLI dependencies
+├── src/
+│ ├── input.css # Tailwind v4 imports, custom dark variant & HSL theme tokens
+│ ├── app.js # Homepage fetching, schema normalization, filtering & rendering
+│ └── detail.js # Detail page orchestration, Wikipedia API, speech, video & map
+└── README.md
+```
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+---
 
-## Building your project
+## 👤 Author
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
-
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
-
-## Deploying your project
-
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
-
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
-
-## Create a custom `README.md`
-
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
-
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- **Cedrick Mbuyamba** — Full-Stack Software Developer
+- GitHub: [@cedrickmmb](https://github.com)
